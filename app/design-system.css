@@ -1,0 +1,6 @@
+.nav-item {
+  @apply px-4 py-2 hover:bg-gray-100 transition-all;
+}
+.nav-item.active {
+  @apply font-semibold;
+}

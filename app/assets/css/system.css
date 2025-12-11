@@ -1,0 +1,363 @@
+:root {
+  /* Colors: Iris */
+  --color-iris-0: #fafbff;
+  --color-iris-50: #e8eaef;
+  --color-iris-100: #d7d9df;
+  --color-iris-200: #c5c8d0;
+  --color-iris-300: #b4b7c0;
+  --color-iris-400: #a2a6b0;
+  --color-iris-500: #9195a0;
+  --color-iris-600: #7f8490;
+  --color-iris-700: #6e7380;
+  --color-iris-800: #4d505a;
+  --color-iris-900: #363a41;
+  --color-iris-950: #22252b;
+
+  /* Colors: Bluebell */
+  --color-bluebell-0: #eff7ff;
+  --color-bluebell-50: #dbebfb;
+  --color-bluebell-100: #c7def7;
+  --color-bluebell-200: #92bae6;
+  --color-bluebell-300: #5e96d6;
+  --color-bluebell-400: #2972c5;
+  --color-bluebell-500: #0257b8;
+  --color-bluebell-600: #024ca1;
+  --color-bluebell-700: #014189;
+  --color-bluebell-800: #013572;
+  --color-bluebell-900: #002a5a;
+  --color-bluebell-950: #00244c;
+
+  /* Colors: Meadow */
+  --color-meadow-0: #f9fff2;
+  --color-meadow-50: #f0ffdf;
+  --color-meadow-100: #dcfbb8;
+  --color-meadow-200: #c8f892;
+  --color-meadow-300: #b4f46b;
+  --color-meadow-400: #a0f145;
+  --color-meadow-500: #8ced1e;
+  --color-meadow-600: #7cd027;
+  --color-meadow-700: #6cb330;
+  --color-meadow-800: #518c20;
+  --color-meadow-900: #376410;
+  --color-meadow-950: #1c3d00;
+
+  /* Neutrals */
+  --color-neutral-white: #ffffff;
+  --color-neutral-black: #000000;
+
+  /* Basic */
+  --color-ds: #ffffff66;
+
+  /* Typography primitives */
+  --font-family-manrope: "Manrope", sans-serif;
+
+  /* Scale (px values) */
+  --scale-0: 0px;
+  --scale-100: 4px;
+  --scale-200: 8px;
+  --scale-300: 12px;
+  --scale-350: 14px;
+  --scale-400: 16px;
+  --scale-450: 18px;
+  --scale-500: 20px;
+  --scale-600: 24px;
+  --scale-700: 28px;
+  --scale-800: 32px;
+  --scale-900: 36px;
+  --scale-1000: 40px;
+  --scale-1200: 48px;
+  --scale-1400: 56px;
+  --scale-1600: 64px;
+  --scale-1800: 72px;
+  --scale-2000: 80px;
+  --scale-2200: 88px;
+  --scale-2400: 96px;
+
+  /* Border radius */
+  --radius-none: 0;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 32px;
+  --radius-xl: 40px;
+  --radius-round: 512px;
+}
+
+/********************************************/
+/*  MAPPED TOKENS – REFERENCES              */
+/********************************************/
+:root {
+  /* Actions */
+  --action-primary: var(--color-bluebell-800);
+  --action-primary-hover: var(--color-bluebell-600);
+  --action-primary-focused: var(--color-bluebell-700);
+
+  --action-secondary: var(--color-meadow-400);
+  --action-secondary-hover: var(--color-meadow-300);
+  --action-secondary-focused: var(--color-meadow-500);
+
+  --action-on-dark: var(--color-neutral-white);
+  --action-on-light: var(--color-bluebell-950);
+
+  --action-button-disabled: var(--color-iris-200);
+  --action-copy-disabled: var(--color-iris-500);
+
+  /* Stroke */
+  --stroke-primary: var(--color-bluebell-900);
+  --stroke-secondary: var(--color-meadow-950);
+
+  /* Text */
+  --text-dark: var(--color-iris-950);
+  --text-default: var(--color-iris-900);
+  --text-light: var(--color-iris-700);
+
+  /* Background */
+  --bg-primary: var(--color-bluebell-900);
+  --bg-primary-dark: var(--color-bluebell-950);
+  --bg-secondary: var(--color-meadow-700);
+
+  /* Component sizes */
+  --size-button-sm: var(--scale-1000);
+  --size-button-md: var(--scale-1200);
+  --size-button-lg: var(--scale-1400);
+
+  /* Typography (web/mobile same) */
+  --fs-hero: var(--scale-1800);
+  --fs-h1: var(--scale-1600);
+  --fs-h2: var(--scale-1200);
+  --fs-h3: var(--scale-1000);
+  --fs-h4: var(--scale-800);
+  --fs-h5: var(--scale-600);
+  --fs-h6: var(--scale-400);
+
+  --fs-body-l: var(--scale-450);
+  --fs-body-m: var(--scale-400);
+  --fs-body-s: var(--scale-350);
+  --fs-caption: var(--scale-300);
+}
+
+/********************************************/
+/*  TYPOGRAPHY UTILITIES                    */
+/********************************************/
+.h1,
+h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--scale-2000);
+  font-family: var(--font-family-manrope);
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.h2,
+h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--scale-1400);
+  font-family: var(--font-family-manrope);
+  font-weight: 700;
+}
+
+.h3,
+h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--scale-1200);
+  font-weight: 600;
+}
+
+.h4,
+h4 {
+  font-size: var(--fs-h4);
+  line-height: var(--scale-1000);
+  font-weight: 600;
+}
+
+.h5,
+h5 {
+  font-size: var(--fs-h5);
+  line-height: var(--scale-800);
+}
+
+.h6,
+h6 {
+  font-size: var(--fs-h6);
+  line-height: var(--scale-600);
+}
+
+p,
+.body-m {
+  font-size: var(--fs-body-m);
+  line-height: var(--scale-600);
+  color: var(--text-default);
+}
+
+.body-l {
+  font-size: var(--fs-body-l);
+  line-height: var(--scale-800);
+}
+
+.body-s {
+  font-size: var(--fs-body-s);
+  line-height: var(--scale-600);
+}
+
+.caption {
+  font-size: var(--fs-caption);
+  line-height: var(--scale-400);
+}
+
+/********************************************/
+/*  BUTTONS (UPDATED WITH FULLY ROUNDED)    */
+/********************************************/
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--scale-400);
+  font-family: var(--font-family-manrope);
+  border-radius: var(--radius-round); /* FULLY ROUNDED BUTTONS */
+  border: none;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+  height: var(--size-button-md);
+  font-size: var(--fs-body-m);
+}
+
+.btn:disabled {
+  background: var(--action-button-disabled);
+  color: var(--action-copy-disabled);
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--action-primary);
+  color: var(--action-on-dark);
+}
+
+.btn-primary:hover {
+  background: var(--action-primary-hover);
+}
+
+.btn-primary:focus {
+  background: var(--action-primary-focused);
+}
+
+.btn-secondary {
+  background: var(--action-secondary);
+  color: var(--action-on-light);
+}
+
+.btn-secondary:hover {
+  background: var(--action-secondary-hover);
+}
+
+.btn-secondary:focus {
+  background: var(--action-secondary-focused);
+}
+
+.btn-secondary-outline {
+  background: var(--action-secondary);
+  color: var(--action-on-light);
+  border: 1.5px solid var(--action-primary); /* PRIMARY COLOR BORDER */
+}
+
+.btn-secondary-outline:hover {
+  background: var(--action-secondary-hover);
+}
+
+.btn-secondary-outline:focus {
+  background: var(--action-secondary-focused);
+}
+.btn i {
+  font-size: var(--scale-600);
+}
+/********************************************/
+/*  CARD                                    */
+/********************************************/
+.card {
+  background: var(--color-neutral-white);
+  border: 1px solid var(--stroke-primary);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.card-header {
+  padding: var(--scale-400);
+  background: var(--bg-secondary);
+  color: var(--color-neutral-white);
+  font-weight: 600;
+}
+
+.card-body {
+  padding: var(--scale-400);
+}
+
+.card-footer {
+  padding: var(--scale-400);
+  background: var(--color-iris-50);
+}
+
+/********************************************/
+/*  FORM ELEMENTS                           */
+/********************************************/
+input,
+select,
+textarea {
+  width: 100%;
+  padding: var(--scale-300) var(--scale-400);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--stroke-primary);
+  background: var(--neutral-white);
+  font-family: var(--font-family-manrope);
+  font-size: var(--fs-body-m);
+  color: var(--text-dark);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--stroke-secondary);
+}
+
+label {
+  display: block;
+  margin-bottom: var(--scale-200);
+  font-size: var(--fs-body-s);
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+textarea {
+  min-height: 120px;
+}
+
+select {
+  background-position: right var(--scale-300) center;
+  background-repeat: no-repeat;
+}
+/********************************************/
+/*  NAV ITEMS                               */
+/********************************************/
+.nav-item {
+  padding: var(--scale-200) var(--scale-400);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  /* background-color: #f8f8fa; */
+}
+
+.nav-item.active {
+  font-weight: 600;
+}
+
+.nav-item.active::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  bottom: 0;
+  margin-top: var(--scale-100);
+  height: 4px;
+  width: var(--scale-800);
+  background: var(--action-secondary);
+  border-radius: var(--radius-md);
+}

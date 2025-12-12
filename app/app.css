@@ -135,3 +135,37 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+.slide-to-right {
+  animation: slide-to-right 0.5s ease forwards;
+  opacity: 1;
+}
+
+@keyframes slide-to-right {
+  0% {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+  10% {
+    opacity: 0.5;
+  }
+  30% {
+    opacity: 0;
+  }
+  40% {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-10px);
+    opacity: 0.5;
+  }
+  80% {
+    transform: translateX(-5px);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(0px);
+    opacity: 1;
+  }
+}

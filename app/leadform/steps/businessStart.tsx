@@ -46,15 +46,15 @@ export default function BusinessStart({
                   <FormItem
                     key={"business-start-" + index}
                     className={cn(
-                      "flex items-center space-x-3 space-y-0 border border-gray-200 rounded-md px-3 h-9",
+                      "flex items-center space-x-3 space-y-0 border border-gray-200 rounded-md px-3 h-14",
                       form.watch("companyStart") == timeframe &&
-                        "border-black border-[1.5px]"
+                        "border-blue-400 bg-blue-50 border-[1.5px]"
                     )}
                   >
                     <FormControl>
                       <RadioGroupItem value={timeframe} />
                     </FormControl>
-                    <FormLabel className=" cursor-pointer h-full w-full capitalize">
+                    <FormLabel className=" cursor-pointer h-full w-full capitalize text-lg">
                       {timeframe}
                     </FormLabel>
                   </FormItem>

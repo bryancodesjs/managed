@@ -92,7 +92,7 @@ export default function Leadform({
     <Form {...form}>
       {/* <FormLogger formValues={form.watch()} /> */}
 
-      <form className="space-y-4">
+      <form className="space-y-4 [&_input]:h-14 [&_input]:text-lg [&_input]:bg-zinc-100">
         <FormField
           control={form.control}
           name="companyType"
@@ -117,15 +117,15 @@ export default function Leadform({
                       <FormItem
                         key={"companytype-" + comType.id}
                         className={cn(
-                          "flex items-center space-x-3 space-y-0 border border-gray-200 rounded-md px-3 h-9",
+                          "flex items-center space-x-3 space-y-0 border border-gray-200 rounded-md px-5 h-14",
                           form.watch("companyType") == comType.id.toString() &&
-                            "border-black border-[1.5px]"
+                            "border-blue-400 border-[1.5px] bg-blue-50"
                         )}
                       >
                         <FormControl>
                           <RadioGroupItem value={comType.id.toString()} />
                         </FormControl>
-                        <FormLabel className=" cursor-pointer h-full w-full capitalize">
+                        <FormLabel className=" cursor-pointer h-full w-full capitalize text-lg">
                           {comType.label}
                         </FormLabel>
                       </FormItem>
@@ -166,11 +166,11 @@ export default function Leadform({
                       currentStep != 0 && "hidden"
                     )}
                   >
-                    <FormLabel className="absolute top-[10px] left-3 text-gray-400">
+                    <FormLabel className="absolute top-[14px] text-lg left-5 text-gray-400">
                       $
                     </FormLabel>
                     <FormControl>
-                      <Input {...field} className="pl-8" type="text" />
+                      <Input {...field} className="pl-12" type="number" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -189,11 +189,11 @@ export default function Leadform({
           render={({ field }) => (
             <FormItem className={cn("relative", currentStep != 2 && "hidden")}>
               {/* <FormLabel>What was your revenue last month?</FormLabel> */}
-              <FormLabel className="absolute top-[10px] left-3 text-gray-400">
+              <FormLabel className="absolute top-[14px] text-lg left-5 text-gray-400">
                 $
               </FormLabel>
               <FormControl>
-                <Input {...field} type="text" className="pl-8" />
+                <Input {...field} type="number" className="pl-12" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -231,15 +231,15 @@ export default function Leadform({
                       <FormItem
                         key={"funding-option-" + index}
                         className={cn(
-                          "flex items-center space-x-3 space-y-0 border border-gray-200 rounded-md px-3 h-9",
+                          "flex items-center space-x-3 space-y-0 border border-gray-200 rounded-md px-3 h-14",
                           form.watch("companyFunds") == timeframe &&
-                            "border-black border-[1.5px]"
+                            "border-blue-400 bg-blue-50 border-[1.5px]"
                         )}
                       >
                         <FormControl>
                           <RadioGroupItem value={timeframe} />
                         </FormControl>
-                        <FormLabel className=" cursor-pointer h-full w-full capitalize">
+                        <FormLabel className=" cursor-pointer h-full w-full capitalize text-lg">
                           {timeframe}
                         </FormLabel>
                       </FormItem>

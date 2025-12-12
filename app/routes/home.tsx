@@ -7,6 +7,7 @@ import { Progress } from "~/components/ui/progress";
 import { Link, useNavigate } from "react-router";
 import FormLogger from "~/leadform/formLogger";
 import type { FormType } from "~/types";
+import { cn } from "~/lib/utils";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -34,6 +35,7 @@ export default function Home() {
   const [currentStep, setCurrentStep] = useState(0);
   // const [currentQuestion, setCurrentQuestion] = useState(QUESTIONS[0]);
   const [loggedValues, setLoggedValues] = useState<FormType | null>(null);
+  const [transitionClass, setTransitionClass] = useState<string | null>(null);
   const navigator = useNavigate();
   const currentQuestion = QUESTIONS[currentStep];
   const handleNextStep = () => {
@@ -41,7 +43,15 @@ export default function Home() {
   };
 
   const handlePreviousStep = () => {
-    setCurrentStep(currentStep > 1 ? currentStep - 1 : 0);
+    if (currentStep === 0) return;
+
+    if (currentStep > 0) {
+      setTransitionClass("slide-to-right");
+      setCurrentStep(currentStep > 1 ? currentStep - 1 : 0);
+      setTimeout(() => {
+        setTransitionClass(null);
+      }, 2000);
+    }
   };
 
   const handleComplete = () => {
@@ -52,13 +62,13 @@ export default function Home() {
     setLoggedValues(values);
   };
 
-  // const progressBarValue = (100 / ALL_STEPS) * currentStep;
+  const progressBarValue = (100 / ALL_STEPS) * currentStep;
   return (
     <>
-      <section className="bg-green-100/5  flex md:h-[100dvh] items-center ">
+      <section className="bg-[#002A5A]  flex md:h-[100dvh] items-center ">
         <div className="w-full grid grid-cols-12 h-full">
-          <div className="space-y-6  pt-16 pl-6 md:pl-20 col-span-5">
-            <img src="/logo.svg" alt="" className="w-[210px]" />
+          <div className="space-y-6 text-white  pt-16 pl-6 md:pl-20 col-span-5">
+            <img src="/logo-white.svg" alt="" className="w-[210px]" />
             <h1 className="text-4xl font-semibold text-left">
               Get from $5,000 to $500,000 <br /> for your business
             </h1>
@@ -75,30 +85,29 @@ export default function Home() {
           </div>
 
           {/* <!-- right side --> */}
-          <div className="flex justify-between gap-10 col-span-7">
-            <div className="w-full space-y-6 max-w-[500px] px-6 py-10 bg-white rounded-xl md:ml-auto shadow-lg h-fit mr-6 mt-10">
-              <div className="space-y-6">
+          <div className="flex justify-between  col-span-7 bg-white">
+            <div className="space-y-6 max-w-3xl mx-auto px-14 py-10 bg-white flex-1  h-fit  box-border h-full">
+              <div className="flex items-center gap-4 h-9 pb-[80px]">
                 {currentStep > 0 && (
                   <Button
                     onClick={() => handlePreviousStep()}
                     variant="ghost"
-                    className=""
+                    className="px-0 hover:bg-transparent"
                   >
-                    <i className="ri-arrow-left-long-line text-xl"></i>
+                    <i className="ri-arrow-left-s-line text-2xl"></i>
                   </Button>
                 )}
-                <h2 className="text-2xl">{currentQuestion}</h2>
-                {/* <div className="w-full flex gap-3 items-center">
-                <Progress value={progressBarValue || 0} />
-                <p className="mb-0">{Math.round(progressBarValue)}%</p>
-              </div> */}
+                <Progress value={(100 / ALL_STEPS) * currentStep} />
+                {currentStep > 0 && <p>{Math.floor(progressBarValue)}%</p>}
               </div>
-              {/* <div className="h-2"></div> */}
-              <Leadform
-                currentStep={currentStep}
-                onNext={handleNextStep}
-                onChanges={setLoggedValues}
-              />
+              <div className={cn("space-y-6", transitionClass)}>
+                <h2 className="text-2xl">{currentQuestion}</h2>
+                <Leadform
+                  currentStep={currentStep}
+                  onNext={handleNextStep}
+                  onChanges={setLoggedValues}
+                />
+              </div>
 
               <div className="flex items-center justify-between">
                 <div>
